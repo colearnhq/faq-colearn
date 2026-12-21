@@ -1,7 +1,9 @@
 const { createClient } = require('@supabase/supabase-js');
 const { UAParser } = require('ua-parser-js');
 
-const supabase = createClient(process.env.SUPABASE_BASE_URL, process.env.SUPABASE_ANON_KEY);
+const supabase = createClient(process.env.SUPABASE_BASE_URL, process.env.SUPABASE_ANON_KEY, {
+  db: { schema: process.env.SUPABASE_SCHEMA || 'faq' },
+});
 
 const VALID_OUTCOMES = ['viewed', 'viewed_category', 'solved', 'not_solved', 'no_response', 'wa_click'];
 
