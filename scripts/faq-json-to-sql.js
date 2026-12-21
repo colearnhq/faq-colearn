@@ -51,9 +51,9 @@ const values = rows
 const sql = `-- Generated from faq.json by scripts/faq-json-to-sql.js — do not edit by hand.
 -- Run this in the Supabase SQL Editor AFTER schema.sql.
 
-truncate table faq_items restart identity cascade;
+truncate table faq.faq_items restart identity cascade;
 
-insert into faq_items
+insert into faq.faq_items
   (id, parent_id, position, type, label, answer, wa_message, branch_question, image, layout)
 values
 ${values};

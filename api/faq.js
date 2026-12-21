@@ -1,6 +1,8 @@
 const { createClient } = require('@supabase/supabase-js');
 
-const supabase = createClient(process.env.SUPABASE_BASE_URL, process.env.SUPABASE_ANON_KEY);
+const supabase = createClient(process.env.SUPABASE_BASE_URL, process.env.SUPABASE_ANON_KEY, {
+  db: { schema: process.env.SUPABASE_SCHEMA || 'faq' },
+});
 
 function toNode(row) {
   const node = { id: row.id, label: row.label, type: row.type };
