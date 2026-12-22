@@ -1,12 +1,13 @@
 const { getSupabaseAdmin } = require('../_lib/supabase-admin');
 const { isAuthenticated } = require('../_lib/auth');
 
-const OUTCOMES = ['viewed', 'viewed_category', 'solved', 'not_solved', 'no_response', 'wa_click'];
+const OUTCOMES = ['opened', 'viewed', 'viewed_category', 'solved', 'not_solved', 'no_response', 'wa_click'];
 
 const COLUMNS = [
   'id',
   'created_at',
   'session_id',
+  'user_id',
   'outcome',
   'category',
   'question',
