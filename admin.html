@@ -248,7 +248,7 @@
   .log-badge.solved { background: var(--green); color: #fff; }
   .log-badge.wa_click { background: #25D366; color: #fff; }
   .log-badge.not_solved { background: var(--red); color: #fff; }
-  .log-badge.viewed_category, .log-badge.viewed { background: var(--blue-light); color: var(--blue-dark); }
+  .log-badge.opened, .log-badge.viewed_category, .log-badge.viewed { background: var(--blue-light); color: var(--blue-dark); }
   .log-badge.no_response { background: var(--amber); color: #fff; }
 
   .logs-empty { text-align: center; color: var(--text-muted); padding: 40px 20px; font-size: 13px; }
@@ -376,6 +376,7 @@
         <div class="filter-group">
           <select id="logs-filter-outcome">
             <option value="">Semua outcome</option>
+            <option value="opened">opened</option>
             <option value="viewed">viewed</option>
             <option value="viewed_category">viewed_category</option>
             <option value="solved">solved</option>
@@ -404,6 +405,8 @@
           <thead>
             <tr>
               <th>Waktu</th>
+              <th>User ID</th>
+              <th>Sumber</th>
               <th>Outcome</th>
               <th>Kategori / Pertanyaan</th>
               <th>Jejak navigasi</th>
@@ -682,7 +685,14 @@ function fmtDuration(seconds) {
   return `${Math.floor(seconds / 60)} mnt ${seconds % 60} dtk`;
 }
 
+// Topics rows carry the platform in page_url; rows of the FAQ site carry its URL.
+function fmtSource(pageUrl) {
+  if (!pageUrl) return '-';
+  return /^https?:/.test(pageUrl) ? 'faq site' : pageUrl;
+}
+
 const OUTCOME_META = {
+  opened: { label: 'Opened Topics', color: 'var(--blue-dark)' },
   viewed: { label: 'Viewed', color: 'var(--blue-dark)' },
   viewed_category: { label: 'Viewed category', color: 'var(--blue-dark)' },
   solved: { label: 'Solved', color: 'var(--green)' },
@@ -704,7 +714,7 @@ function renderLogsSummary(summary) {
 function renderLogsTable(rows) {
   const tbody = document.getElementById('logs-tbody');
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="logs-empty">Tidak ada log untuk filter ini.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="logs-empty">Tidak ada log untuk filter ini.</td></tr>';
     return;
   }
   tbody.innerHTML = rows.map(row => {
@@ -717,6 +727,8 @@ function renderLogsTable(rows) {
     return `
       <tr>
         <td class="t-time">${fmtDateTime(row.created_at)}</td>
+        <td class="t-muted">${escapeHtml(row.user_id) || '-'}</td>
+        <td class="t-muted">${escapeHtml(fmtSource(row.page_url))}</td>
         <td><span class="log-badge ${row.outcome}">${meta ? meta.label : row.outcome}</span></td>
         <td>${escapeHtml(row.category) || '-'}${row.question ? `<div class="t-question">${escapeHtml(row.question)}</div>` : ''}</td>
         <td class="breadcrumb-cell t-muted" title="${escapeHtml(breadcrumb)}">${escapeHtml(breadcrumb) || '–'}</td>
